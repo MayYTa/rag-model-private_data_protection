@@ -8,6 +8,11 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = ["pymupdf", "snowballstemmer"]
 
+[project.optional-dependencies]
+dense = ["sentence-transformers"]
+trace = ["mlflow"]
+dev = ["pytest", "ruff"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

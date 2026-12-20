@@ -1,4 +1,4 @@
-"""Mide la recuperación en dev. Uso: python -m rag.evaluate [--method bm25|dense|hybrid] [--stem]"""
+"""Mide la recuperación. Uso: python -m rag.evaluate [--method bm25|dense|hybrid] [--stem] [--split dev|test]"""
 import argparse
 import json
 from pathlib import Path
@@ -46,5 +46,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", choices=["bm25", "dense", "hybrid"], default="bm25")
     parser.add_argument("--stem", action="store_true")
+    parser.add_argument("--split", choices=["dev", "test"], default="dev")
     args = parser.parse_args()
-    main(args.method, args.stem)
+    main(args.method, args.stem, args.split)
